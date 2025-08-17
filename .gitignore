@@ -1,0 +1,29 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE files
+.idea/
+.vscode/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Logs and data
+/koc/logs/
+/journey/logs/
+/sky/logs/
+/koc/recording/
+/journey/recording/
+/sky/recording/
+
+# Test files (optional)
+*.npz
+*.png
+*.json
+initial_capture_test.png

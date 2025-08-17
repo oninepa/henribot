@@ -1,0 +1,30 @@
+# Reward shaping rules for [SKY]
+                    # AI 학습을 위한 보상 규칙을 정의합니다.
+                    # 'condition'은 게임 내 특정 상태나 이벤트를 나타내고,
+                    # 'reward'는 해당 조건이 충족될 때 AI에게 주어지는 보상 값입니다.
+                    # 'description'은 이 규칙에 대한 설명을 제공합니다.
+                    #
+                    # 주의: 이러한 조건들은 실제 게임 화면에서 탐지되어야 하며,
+                    # 이를 위해서는 OpenCV를 이용한 이미지 분석(객체 감지, 색상 분석 등)이나
+                    # Tesseract OCR을 이용한 텍스트 인식(점수, 체력 등)과 같은 구현이 필요합니다.
+                    # 이는 AI 개발에서 가장 복잡한 부분 중 하나입니다.
+                    
+                    rules:
+                    - condition: "enemy_near"
+                        reward: 5
+                        description: "적이 가까이 있을 때 긍정적인 보상"
+                    - condition: "score_increase"
+                        reward: 10
+                        description: "점수가 증가할 때 보상 (OCR 필요)"
+                    - condition: "player_taking_damage"
+                        reward: -20
+                        description: "플레이어가 피해를 입을 때 부정적인 보상"
+                    - condition: "game_over"
+                        reward: -100
+                        description: "게임 오버 상태일 때 큰 부정적인 보상"
+                    - condition: "collected_item_type_A"
+                        reward: 15
+                        description: "특정 아이템 (A형)을 획득했을 때 보상"
+                    - condition: "reached_checkpoint"
+                        reward: 50
+                        description: "체크포인트에 도달했을 때 큰 보상"

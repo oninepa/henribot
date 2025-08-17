@@ -1,0 +1,4 @@
+# Reward shaping rules for koc
+rules:
+  - condition: "example_condition"
+    reward: 1.0

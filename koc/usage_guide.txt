@@ -1,0 +1,49 @@
+--- koc Usage Guide ---
+
+**1. Game Setup**: 
+   - Ensure the game is running in windowed mode (1024x768) at position (100,100).
+   - Game window must be visible and active for proper recording.
+
+**2. Human Recording (`Start Record` button)**:
+   - **Purpose**: Records your manual gameplay (screen captures + joystick inputs) for Behavioral Cloning.
+   - **How to use**: Click 'Start Record'. A new console window will appear. Play the game normally with your joystick.
+   - **Stopping**: The recording will automatically stop after the set duration (currently 0.5 minutes for testing).
+     You can also press 'q' in the console window to stop it manually at any time.
+   - **Data saved in**: `henribot/{game_name}/recording/{timestamp}/screens/` (images) and `actions.json` (input data).
+   - **Note**: The 'Stop Record (Auto)' button is for display only; recording stops automatically or via 'q'.
+
+**3. Bot Recording (Human-in-the-loop) (`Start Bot Record` button)**: (Not yet implemented)
+   - **Purpose**: A bot plays, but you can intervene with your joystick/keyboard. Human interventions are logged as positive examples to guide the bot's learning.
+   - **How to use**: Will launch a bot playing with human input detection.
+
+**4. Bot Solo Play (`Bot Solo Play` button)**: (Not yet implemented)
+   - **Purpose**: The AI bot plays the game completely autonomously using its trained model.
+   - **How to use**: Will launch the bot in full autonomous mode.
+
+**5. Preprocess Data (`Preprocess Data` button)**:
+   - **Purpose**: Converts raw recorded data (images, actions) into a format suitable for AI training (e.g., resizing images to 84x84, grayscale, normalization).
+   - **How to use**: Click to open a folder selection dialog. Navigate to and select a specific recording session folder (e.g., `YYYYMMDD_HHMMSS` folder inside `henribot/{game_name}/recording/`). A new console window will show preprocessing progress.
+   - **Output**: A `preprocessed_data_84x84.npz` file will be saved inside the selected recording session folder.
+
+**6. Train Model (`Train Model` button)**: (Not yet implemented)
+   - **Purpose**: Initiates the AI model training process (Behavioral Cloning first, then Reinforcement Learning).
+   - **How to use**: Will open a dialog to select training parameters and start the learning process. Training progress can be monitored via TensorBoard.
+
+**7. Edit YAML Config (`Edit YAML Config` button)**:
+   - **Purpose**: Allows you to define custom reward shaping rules in a `config.yaml` file. These rules help guide the AI's learning by providing explicit rewards for desired in-game conditions.
+   - **How to use**: Click to open the `config.yaml` file for the selected game in Notepad.
+     - If the file doesn't exist, a basic template will be created.
+     - **Saving**: Simply save the file using Ctrl+S or File -> Save within Notepad itself.
+     - **YAML Structure Example**:
+       ```yaml
+       rules:
+         - condition: "enemy_near"
+           reward: 5
+           description: "적이 가까이 있을 때 긍정적인 보상"
+         - condition: "score_increase"
+           reward: 10
+           description: "점수가 증가할 때 보상 (OCR 필요)"
+       ```
+   - **Important**: Implementing these conditions requires advanced image processing (e.g., OpenCV for object detection, Tesseract OCR for text recognition) to detect specific in-game events from the screen. This is a complex part of AI development.
+
+**General Note**: Ensure your Xbox 360 controller is connected and recognized by the system before starting any recording or bot play sessions.
